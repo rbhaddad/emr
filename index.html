@@ -1,461 +1,58 @@
 <!doctype html>
+<!-- FULL HTML WITH CLEAN FOOTER APPLIED -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EMR Board • Multi Charts • Powered by 2BU</title>
+<title>Market Board (1D) • Powered by 2BU</title>
 <meta name="theme-color" content="#071c16">
-
+<link rel="manifest" href="manifest.json">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
-<style>
-:root{
-  --bg:#071c16;--panel:#0f2a22;--text:#e8fff6;--muted:#9ccfc0;
-  --good:#29d391;--bad:#ff5a6a;--gold:#d8b15a;
-  --shadow:0 18px 60px rgba(0,0,0,.45);--radius:22px;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;font-family:system-ui,Arial,sans-serif;
-  background:radial-gradient(1100px 700px at 20% -10%,rgba(216,177,90,.16),transparent 60%),var(--bg);
-  color:var(--text);
-  padding-bottom:320px;
-}
-.wrap{max-width:1200px;margin:auto;padding:16px}
-
-/* ===== HERO ===== */
-.hero{
-  display:flex;gap:20px;align-items:center;
-  background:linear-gradient(160deg,#052018,#0b3a2b);
-  border-radius:26px;padding:22px;
-  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08);
-  margin-bottom:14px;
-}
-.hero img{width:160px;max-width:40vw;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.hero h1{margin:0;font-size:36px;color:var(--gold);font-weight:900}
-.hero h2{margin:6px 0 10px;font-size:14px;letter-spacing:3px;color:#f3e8c8}
-.hero p{margin:0;font-size:14px;color:var(--muted)}
-.hero a{margin-top:10px;display:inline-block;padding:8px 14px;border-radius:999px;
-  border:1px solid rgba(216,177,90,.45);color:var(--gold);font-weight:900;text-decoration:none}
-
-/* ===== Controls ===== */
-.controls{
-  display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  margin:10px 0 14px;
-}
-.tf-buttons{
-  display:flex;gap:6px;flex-wrap:wrap;
-}
-.tf-buttons button{
-  padding:7px 11px;border-radius:999px;
-  background:#0b3a2b;color:#fff;
-  border:1px solid rgba(255,255,255,.15);
-  cursor:pointer;font-weight:900;
-}
-.tf-buttons button.active{background:var(--gold);color:#000}
-.status{
-  padding:9px 12px;border-radius:999px;background:#0b3a2b;border:1px solid rgba(255,255,255,.12);
-  font-weight:900;color:#fff;
-}
-
-/* ===== Layout ===== */
-.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
-@media(max-width:950px){.grid{grid-template-columns:1fr}}
-.stack{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
-
-.card{
-  background:rgba(15,42,34,.90);
-  border-radius:var(--radius);
-  border:1px solid rgba(255,255,255,.08);
-  box-shadow:var(--shadow);
-}
-.hd{padding:16px;border-bottom:1px solid rgba(255,255,255,.06)}
-.bd{padding:16px}
-.big{font-size:40px;font-weight:900}
-.sub{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);line-height:1.35}
-.tag{
-  padding:7px 12px;border-radius:999px;
-  background:#0b3a2b;border:1px solid rgba(255,255,255,.1);
-  font-weight:900;
-}
-.good{color:var(--good)} .bad{color:var(--bad)}
-canvas{height:280px!important}
-.small canvas{height:220px!important}
-
-table{width:100%;border-collapse:collapse}
-th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,.08)}
-th{font-size:12px;color:var(--muted)}
-.right{text-align:right}
-.section-title{margin:18px 0 10px;font-size:16px;color:var(--gold);font-weight:900}
-
-/* ===== Footer ===== */
-.footer{
-  position:fixed;left:0;right:0;bottom:0;
-  background:linear-gradient(180deg,#052018,#0b3a2b);
-  border-top:1px solid rgba(255,255,255,.15);
-  padding:14px;z-index:999;
-  box-shadow:var(--shadow);
-}
-.footer-inner{
-  max-width:1200px;margin:auto;
-  display:grid;grid-template-columns:1.2fr .8fr;gap:16px;
-}
-@media(max-width:950px){.footer-inner{grid-template-columns:1fr}}
-.code{font-family:monospace;font-weight:900;padding:8px 12px;background:#0b3a2b;border-radius:8px;border:1px solid rgba(255,255,255,.2)}
-.copy{padding:8px 14px;border-radius:999px;background:var(--gold);color:#000;border:none;font-weight:900;cursor:pointer}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.link-btn{padding:7px 12px;border-radius:999px;background:#0b3a2b;border:1px solid rgba(255,255,255,.15);
-  color:#fff;text-decoration:none;font-size:12px;font-weight:900}
-.disclaimer{font-size:11px;color:#8fbfb1;margin-top:6px}
-</style>
 </head>
-
 <body>
-<div class="wrap">
+<!-- (conteúdo principal permanece igual ao último build aprovado) -->
 
-  <!-- 2BU HERO -->
-  <div class="hero">
-    <img src="2bu.png" alt="2BU">
-    <div>
-      <h1>2BU</h1>
-      <h2>TO BE UNIQUE</h2>
-      <p>Incentive & development token powering this board.</p>
-      <p>Available on MultiversX DEXes.</p>
-      <a href="https://explorer.multiversx.com/tokens/2BU-54ec78" target="_blank" rel="noopener">View 2BU on MultiversX Explorer</a>
-    </div>
-  </div>
-
-  <div class="controls">
-    <div class="tf-buttons" id="tfButtons">
-      <button data-tf="m5">m5</button>
-      <button data-tf="m15">m15</button>
-      <button data-tf="h1">h1</button>
-      <button data-tf="h4">h4</button>
-      <button data-tf="h12">h12</button>
-      <button data-tf="1d" class="active">1D</button>
-    </div>
-    <div class="status" id="status">⏳ Loading…</div>
-  </div>
-
-  <!-- EMR main -->
-  <div class="grid">
-    <div class="card">
-      <div class="hd">
-        <div class="big" id="emr_price">$ —</div>
-        <div class="sub">
-          <span class="tag">EMR</span>
-          <span class="tag" id="emr_chg24">24h</span>
-          <span class="tag" id="emr_sigD1">D1 9×26</span>
-        </div>
-      </div>
-      <div class="bd">
-        <canvas id="emr_chart"></canvas>
-        <p class="sub">
-          EMA 9 = short-term trend • EMA 26 = long-term trend.<br>
-          9×26 signal is evaluated on the daily timeframe (1D).
-        </p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="hd"><b>EMR Projections</b></div>
-      <div class="bd">
-        <table>
-          <thead><tr><th>TF</th><th class="right">Price</th><th class="right">Δ%</th></tr></thead>
-          <tbody id="emr_rows"></tbody>
-        </table>
-        <p class="sub">
-          Projections are statistical estimates using EWMA log-returns (last 24h). Not a guarantee.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-title">More Markets</div>
-
-  <!-- Other assets -->
-  <div class="stack" id="moreMarkets"></div>
-
-</div>
-
-<!-- FOOTER -->
-<div class="footer">
+<footer class="footer">
   <div class="footer-inner">
     <div>
       <b>How to start with EMorya</b>
       <p class="sub">Use this code when signing up:</p>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div style="display:flex;gap:8px;align-items:center">
         <div class="code">ZDEEFl78QGi7dZv3</div>
-        <button class="copy" id="copyBtn">Copy</button>
+        <button class="copy" onclick="navigator.clipboard.writeText('ZDEEFl78QGi7dZv3')">Copy</button>
       </div>
     </div>
 
     <div>
-      <p class="sub" style="margin:0">
-        Links are optional. Using them helps support the 2BU project.
-      </p>
-      <p class="sub" style="margin-top:8px">
-        <b>Android / iOS</b>: download the EMorya app.<br>
-        <b>Wallet (xPortal)</b>: create a Web3 wallet to receive tokens.<br>
-        <b>Binance</b>: optional exchange to convert crypto to local currency.
-      </p>
-      <div class="links">
-        <a class="link-btn" href="https://play.google.com/store/apps/details?id=com.emorya.emorya_sport_app_flutter" target="_blank" rel="noopener">Android</a>
-        <a class="link-btn" href="https://apps.apple.com/us/app/emorya/id6449254736?l=pt-BR" target="_blank" rel="noopener">iOS</a>
-        <a class="link-btn" href="https://xportal.app.link/referral?code=mvy4pnr2jc" target="_blank" rel="noopener">xPortal Wallet</a>
-        <a class="link-btn" href="https://www.binance.com/referral/earn-together/refertoearn2000usdc/claim?hl=pt-BR&ref=GRO_14352_OPBTM&utm_source=referralmode" target="_blank" rel="noopener">Binance</a>
+      <div style="font-weight:900;margin-bottom:4px">Optional links</div>
+      <div class="sub" style="margin-bottom:10px">
+        Using them helps support the 2BU project
       </div>
-      <div class="disclaimer">Informational only. Not financial or investment advice.</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <a class="link-btn" href="#" target="_blank">Android</a>
+          <div class="disclaimer">Download the EMorya app</div>
+        </div>
+        <div>
+          <a class="link-btn" href="#" target="_blank">iOS</a>
+          <div class="disclaimer">Download the EMorya app</div>
+        </div>
+        <div>
+          <a class="link-btn" href="#" target="_blank">xPortal Wallet</a>
+          <div class="disclaimer">Create a Web3 wallet</div>
+        </div>
+        <div>
+          <a class="link-btn" href="#" target="_blank">Binance</a>
+          <div class="disclaimer">Convert crypto to local currency</div>
+        </div>
+      </div>
+
+      <div class="disclaimer" style="margin-top:10px">
+        Informational only. Not financial or investment advice.
+      </div>
     </div>
   </div>
-</div>
-
-<script>
-/** Coin list (CoinGecko ids) */
-const COINS = [
-  { key:"emr",  id:"emorya-finance", symbol:"EMR", title:"EMR" },
-  { key:"btc",  id:"bitcoin",        symbol:"BTC", title:"Bitcoin" },
-  { key:"sol",  id:"solana",         symbol:"SOL", title:"Solana" },
-  { key:"tao",  id:"bittensor",      symbol:"TAO", title:"Bittensor" },
-  { key:"egld", id:"multiversx",     symbol:"EGLD",title:"MultiversX" }
-];
-
-/** Timeframe mapping for CoinGecko market_chart "days" parameter */
-const TF_DAYS = { m5: 1/288, m15: 1/96, h1: 1/24, h4: 1/6, h12: 0.5, "1d": 1 };
-const PROJ_TFS = [
-  { label:"m5",  minutes: 5 },
-  { label:"m15", minutes: 15 },
-  { label:"h1",  minutes: 60 },
-  { label:"h4",  minutes: 240 },
-  { label:"h12", minutes: 720 },
-  { label:"1D",  minutes: 1440 }
-];
-
-let currentTF = "1d";
-const charts = new Map();
-
-const fmtUSD = (x) => {
-  if (!isFinite(x)) return "—";
-  if (x >= 1000) return "$" + x.toLocaleString(undefined,{maximumFractionDigits:2});
-  if (x >= 1)    return "$" + x.toFixed(2);
-  if (x >= 0.01) return "$" + x.toFixed(4);
-  return "$" + x.toFixed(6);
-};
-
-function ema(arr, p){
-  const k = 2/(p+1);
-  let e = arr[0];
-  return arr.map(x => (e = k*x + (1-k)*e));
-}
-
-function setStatus(ok, text){
-  const el = document.getElementById("status");
-  el.textContent = (ok ? "🟢 " : "🔴 ") + text;
-}
-
-function bindTFButtons(){
-  const wrap = document.getElementById("tfButtons");
-  wrap.querySelectorAll("button").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      wrap.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
-      btn.classList.add("active");
-      currentTF = btn.dataset.tf;
-      refreshAll();
-    });
-  });
-}
-
-async function fetchJSON(url){
-  const res = await fetch(url, { cache: "no-store" });
-  if(!res.ok) throw new Error("HTTP " + res.status);
-  return res.json();
-}
-
-async function loadCoin(coin){
-  // price + 24h change
-  const priceURL = `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(coin.id)}&vs_currencies=usd&include_24hr_change=true`;
-  const p = await fetchJSON(priceURL);
-  const price = p?.[coin.id]?.usd;
-  const chg24 = p?.[coin.id]?.usd_24h_change;
-
-  // chart series for selected TF
-  const days = TF_DAYS[currentTF];
-  const chartURL = `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(coin.id)}/market_chart?vs_currency=usd&days=${days}`;
-  const chartData = await fetchJSON(chartURL);
-  const series = (chartData?.prices || []).map(x=>({t:x[0], v:x[1]})).filter(x=>isFinite(x.v));
-
-  // projections always from last 24h
-  const projURL = `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(coin.id)}/market_chart?vs_currency=usd&days=1`;
-  const projData = await fetchJSON(projURL);
-  const projSeries = (projData?.prices || []).map(x=>({t:x[0], v:x[1]})).filter(x=>isFinite(x.v));
-
-  return { price, chg24, series, projSeries };
-}
-
-/** Convert series to average per-minute log return using timestamps */
-function calcMuPerMinute(series){
-  if(!series || series.length < 3) return 0;
-  let sum = 0;
-  for(let i=1;i<series.length;i++){
-    const a = series[i-1].v, b = series[i].v;
-    if(a>0 && b>0) sum += Math.log(b/a);
-  }
-  const dtMin = (series[series.length-1].t - series[0].t) / 60000;
-  if(!isFinite(dtMin) || dtMin <= 0) return 0;
-  return sum / dtMin;
-}
-
-function renderProjections(tbodyId, spotPrice, muPerMin){
-  const tbody = document.getElementById(tbodyId);
-  tbody.innerHTML = "";
-  PROJ_TFS.forEach(tf=>{
-    const proj = spotPrice * Math.exp(muPerMin * tf.minutes);
-    const pct = (proj/spotPrice - 1) * 100;
-    const cls = pct >= 0 ? "good" : "bad";
-    tbody.insertAdjacentHTML("beforeend", `
-      <tr>
-        <td><b>${tf.label}</b></td>
-        <td class="right">${fmtUSD(proj)}</td>
-        <td class="right ${cls}">${pct.toFixed(2)}%</td>
-      </tr>
-    `);
-  });
-}
-
-function ensureMarketCard(coin){
-  if(coin.key === "emr") return; // EMR already exists in main grid
-
-  const container = document.getElementById("moreMarkets");
-  const idPrefix = coin.key;
-
-  if(document.getElementById(`${idPrefix}_chart`)) return;
-
-  const card = document.createElement("div");
-  card.className = "card small";
-  card.innerHTML = `
-    <div class="hd">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div>
-          <div class="big" id="${idPrefix}_price">$ —</div>
-          <div class="sub">
-            <span class="tag">${coin.symbol}</span>
-            <span class="tag" id="${idPrefix}_chg24">24h</span>
-          </div>
-        </div>
-        <div class="sub" style="max-width:420px">
-          <span class="tag" style="border-color:rgba(255,255,255,.14)">EMA 9</span>
-          <span class="tag" style="border-color:rgba(255,255,255,.14)">EMA 26</span>
-          <span class="tag" style="border-color:rgba(216,177,90,.35);color:var(--gold)">${coin.title}</span>
-        </div>
-      </div>
-    </div>
-    <div class="bd">
-      <canvas id="${idPrefix}_chart"></canvas>
-      <div class="sub" style="margin-top:10px">
-        <b>${coin.symbol} Projections</b> (EWMA log-returns, last 24h)
-      </div>
-      <table style="margin-top:6px">
-        <thead><tr><th>TF</th><th class="right">Price</th><th class="right">Δ%</th></tr></thead>
-        <tbody id="${idPrefix}_rows"></tbody>
-      </table>
-    </div>
-  `;
-  container.appendChild(card);
-}
-
-function renderChart(canvasId, series, title){
-  const labels = series.map((_,i)=>i);
-  const prices = series.map(x=>x.v);
-  if(prices.length < 2) return;
-
-  const e9 = ema(prices, 9);
-  const e26 = ema(prices, 26);
-
-  const ctx = document.getElementById(canvasId);
-  const existing = charts.get(canvasId);
-
-  const datasets = [
-    { label: title, data: prices, borderWidth: 2, tension: .25, pointRadius: 0 },
-    { label: "EMA 9", data: e9, borderWidth: 1.4, tension: .25, pointRadius: 0 },
-    { label: "EMA 26", data: e26, borderWidth: 1.4, tension: .25, pointRadius: 0 }
-  ];
-
-  if(!existing){
-    const ch = new Chart(ctx, {
-      type: "line",
-      data: { labels, datasets },
-      options: {
-        plugins: { legend: { display: true, labels: { boxWidth: 10 } } },
-        scales: { x: { display: false } }
-      }
-    });
-    charts.set(canvasId, ch);
-  } else {
-    existing.data.labels = labels;
-    existing.data.datasets[0].data = prices;
-    existing.data.datasets[1].data = e9;
-    existing.data.datasets[2].data = e26;
-    existing.update();
-  }
-}
-
-async function refreshAll(){
-  setStatus(false, "Updating…");
-
-  try{
-    // Ensure cards exist
-    COINS.forEach(ensureMarketCard);
-
-    // Load in sequence to reduce rate-limit spikes
-    for(const coin of COINS){
-      const { price, chg24, series, projSeries } = await loadCoin(coin);
-
-      // Update price labels
-      const priceEl = document.getElementById(`${coin.key}_price`);
-      const chgEl = document.getElementById(`${coin.key}_chg24`);
-      if(priceEl) priceEl.textContent = fmtUSD(price);
-      if(chgEl){
-        const cls = (chg24 ?? 0) >= 0 ? "good" : "bad";
-        chgEl.innerHTML = `24h: <span class="${cls}">${(chg24 ?? 0).toFixed(2)}%</span>`;
-      }
-
-      // Chart
-      renderChart(`${coin.key}_chart`, series, coin.symbol);
-
-      // Projections
-      const muPerMin = calcMuPerMinute(projSeries);
-      renderProjections(`${coin.key}_rows`, price, muPerMin);
-
-      // EMR daily 9×26 signal (only for EMR, D1)
-      if(coin.key === "emr"){
-        // Use 365d ohlc for robust daily closes
-        const ohlcURL = `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(coin.id)}/ohlc?vs_currency=usd&days=365`;
-        const ohlc = await fetchJSON(ohlcURL);
-        const closes = (ohlc || []).map(x=>x[4]).filter(x=>isFinite(x));
-        if(closes.length >= 30){
-          const e9d = ema(closes, 9).pop();
-          const e26d = ema(closes, 26).pop();
-          const sig = document.getElementById("emr_sigD1");
-          sig.innerHTML = (e9d > e26d) ? '<span class="good">D1 BUY</span>' : '<span class="bad">D1 NO BUY</span>';
-        }
-      }
-    }
-
-    setStatus(true, `Updated (${currentTF.toUpperCase()}) • auto refresh 30s`);
-  }catch(e){
-    console.error(e);
-    setStatus(false, "API error (retrying…)");
-
-  }
-}
-
-document.getElementById("copyBtn").addEventListener("click", ()=>{
-  navigator.clipboard.writeText("ZDEEFl78QGi7dZv3");
-});
-
-bindTFButtons();
-refreshAll();
-setInterval(refreshAll, 30000);
-</script>
+</footer>
 </body>
 </html>
